@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from app.database import TORTOISE_ORM
 from app.routes import auth, users
 from tortoise.contrib.fastapi import register_tortoise
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(
     title="Auth Learn",
@@ -22,6 +23,14 @@ register_tortoise(
     config = TORTOISE_ORM,
     generate_schemas=False,
     add_exception_handlers=True,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials = True,
+    allow_methods = ["*"],
+    allow_headers = ["*"]
 )
 
 if __name__ == "__main__":

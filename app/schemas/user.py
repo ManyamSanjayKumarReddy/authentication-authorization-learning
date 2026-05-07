@@ -15,6 +15,7 @@ class UserResponse(BaseModel):
     email: str
     is_active: bool
     created_at: datetime
+    role: str
 
     class Config:
         from_attributes = True
@@ -26,3 +27,15 @@ class Token(BaseModel):
 class TokenData(BaseModel):
     email: Optional[str] = None
 
+class TokenPair(BaseModel):
+    access_token: str
+    refresh_token: str
+    token_type: str = "bearer"
+
+
+class RefreshTokenRequest(BaseModel):
+    refresh_token: str
+
+class AccessTokenResponse(BaseModel):
+    access_token:str
+    token_type: str = "bearer"

@@ -12,11 +12,11 @@ async def get_current_user(token: str = Depends(oauth2_scheme)) -> User:
         headers={"WWW-Authenticate": "Bearer"},
     )
 
-    email = decode_access_token(token)
-    if email is None:
+    payload = decode_access_token(token)
+    if payload is None:
         raise credentials_exception
 
-    user = await User.get_or_none(email=email)
+    user = await User.get_or_none(email=payload["email"])
     if user is None:
         raise credentials_exception
 
